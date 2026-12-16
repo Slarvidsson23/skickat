@@ -198,7 +198,13 @@ body.reading .reader{display:block}
 .xx{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font:600 18px/1 system-ui,sans-serif;color:var(--ink)}
 .xlist{overflow:auto;padding:6px 18px 30px;flex:1}
 .xp{border-bottom:1px solid var(--line)}
-.xp summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;gap:10px;align-items:baseline;min-height:44px}
+.xp{padding:14px 0}
+.xp h3{margin:0;display:flex;gap:10px;align-items:baseline;justify-content:space-between;font:700 17px/1.3 system-ui,sans-serif}
+.xp h3 i{font-style:normal;font-size:12px;font-weight:600;border:1.5px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.xr{margin:2px 0 6px;color:var(--mute);font-size:14px}
+.xd{margin:0;font-size:15px;line-height:1.55}
+.xd sup{color:var(--mute);font-size:10px;margin-left:1px;font-variant-numeric:tabular-nums}
+.xold summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;gap:10px;align-items:baseline;min-height:44px}
 .xp summary::-webkit-details-marker{display:none}
 .xp summary b{font-size:17px}
 .xp summary span{color:var(--mute);font-size:14px;flex:1}
@@ -618,6 +624,7 @@ const X={want:true,restoring:false,P:null,
       clearTimeout(X._bt);X._bt=setTimeout(()=>{b.hidden=true},3500);
     }
     X.want=false;
+    {const op=new Set(store.get('opened',[]));op.add(i);store.set('opened',[...op])}
     if($('xdrawer').classList.contains('open'))X.render();
   },
   label(){const pos=store.get('pos',null),r=$('resume');
@@ -625,29 +632,37 @@ const X={want:true,restoring:false,P:null,
     r.hidden=false;r.textContent='Fortsätt där du slutade: '+X.lab(pos.i+1);},
   /* personer */
   async load(){if(X.P)return X.P;try{const d=await (await fetch('people.json')).json();X.P=Array.isArray(d)?d:d.people}catch(e){X.P=[]}return X.P},
+  /* allt läsaren har passerat: klart lästa kapitel + allt före den längsta punkt hen nått i sin läsordning */
+  known(){
+    const K=new Set(read),o=(typeof order==='function'?order():X.CH().map((c,i)=>i));
+    const op=new Set(store.get('opened',[]));const last=store.get('last',-1);if(last>=0)op.add(last);
+    let far=-1;for(const i of op){const k=o.indexOf(i);if(k>far)far=k}
+    for(let k=0;k<far;k++)K.add(o[k]);
+    if(cur>=0)K.delete(cur);read.forEach(i=>K.add(i));
+    return K},
   async render(){
-    const P=await X.load(),q=$('xq').value.trim().toLowerCase();
-    const seen=k=>read.has(k-1),here=cur>=0?cur+1:null;
+    const P=await X.load(),q=$('xq').value.trim().toLowerCase(),K=X.known();
+    const seen=k=>K.has(k-1),here=cur>=0?cur+1:null;
     const txt=cur>=0?$('text').textContent:'';
     const vis=[];
     for(const p of P){
       const facts=p.facts.filter(f=>seen(f.k)).sort((a,b)=>a.k-b.k);
       const met=seen(p.first)||facts.length>0, meeting=here!=null&&p.first===here&&!met;
       if(!met&&!meeting)continue;
-      if(q&&!p.name.toLowerCase().includes(q))continue;
+      if(q&&!(p.name+' '+p.role).toLowerCase().includes(q))continue;
       const nm=p.name.split(' ')[0].replace(/[^A-Za-zÅÄÖåäöéÉ-]/g,'');
       const inCh=!!(txt&&nm.length>1&&new RegExp('(^|[^A-Za-zÅÄÖåäö])'+nm+'(s)?([^A-Za-zÅÄÖåäö]|$)').test(txt));
       vis.push({p,facts,meeting,inCh});
     }
-    vis.sort((a,b)=>(b.inCh-a.inCh)||(a.p.first-b.p.first));
-    const nRead=read.size,total=X.CH().length;
-    $('xnote').textContent=nRead?`Bara det du redan har läst: ${nRead} av ${total} ${X.UNIT}. Mer fylls på när du läser klart.`:`Här samlas personerna när du har läst klart ditt första ${X.UNIT==='avsnitt'?'avsnitt':'kapitel'}.`;
-    const hidden=P.length-P.filter(p=>seen(p.first)||p.facts.some(f=>seen(f.k))).length;
-    $('xlist').innerHTML=vis.length?vis.map(({p,facts,meeting,inCh})=>`<details class="xp"${inCh&&cur>=0?' open':''}><summary><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${inCh&&cur>=0?'<i>I '+(X.UNIT==='avsnitt'?'avsnittet':'kapitlet')+'</i>':''}</summary>`+
-      (meeting&&!facts.length?`<p class="new">Dyker upp i det du läser nu. Mer här när du läst klart.</p>`:'')+
-      (facts.length?`<ol>${facts.map(f=>`<li><small>${esc(X.lab(f.k))}</small><span>${esc(f.t)}</span></li>`).join('')}</ol>`:'')+`</details>`).join('')
-      +(hidden>0&&!q?`<p class="xmore">Fler personer tillkommer längre fram.</p>`:'')
-      :`<p class="xempty">${q?'Ingen du har mött ännu heter så.':'Inga personer att visa ännu.'}</p>`;
+    vis.sort((a,b)=>(a.p.first-b.p.first)||(b.facts.length-a.facts.length));
+    const total=X.CH().length,U=X.UNIT==='avsnitt'?'avsnittet':'kapitlet';
+    $('xnote').textContent=K.size?`${vis.length} personer du har mött, med allt du har läst om dem i ${K.size} av ${total} ${X.UNIT}. Registret växer när du läser vidare.`:`Här samlas personerna när du har läst ditt första ${X.UNIT==='avsnitt'?'avsnitt':'kapitel'}.`;
+    const hidden=P.some(p=>!(seen(p.first)||p.facts.some(f=>seen(f.k))));
+    $('xlist').innerHTML=vis.length?vis.map(({p,facts,meeting,inCh})=>`<section class="xp"><h3><b>${esc(p.name)}</b>${inCh&&cur>=0?'<i>I '+U+'</i>':''}</h3><p class="xr">${esc(p.role)}</p>`+
+      (facts.length?`<p class="xd">${facts.map(f=>`${esc(f.t)}<sup title="${esc(X.lab(f.k))}">${esc(String(f.k))}</sup>`).join(' ')}</p>`:'')+
+      (meeting&&!facts.length?`<p class="new">Dyker upp i det du läser nu. Mer här när du har läst klart.</p>`:'')+`</section>`).join('')
+      +(hidden&&!q?`<p class="xmore">Fler personer tillkommer längre fram.</p>`:'')
+      :`<p class="xempty">${q?'Ingen du har mött ännu matchar sökningen.':'Inga personer att visa ännu.'}</p>`;
   },
   openD(){$('xdrawer').classList.add('open');$('xdrawer').setAttribute('aria-hidden','false');$('xscrim').hidden=false;$('xper').setAttribute('aria-expanded','true');X.render();T.push('people',{ord:cur>=0?cur+1:null});setTimeout(()=>$('xclose').focus(),50)},
   closeD(){$('xdrawer').classList.remove('open');$('xdrawer').setAttribute('aria-hidden','true');$('xscrim').hidden=true;$('xper').setAttribute('aria-expanded','false')},
