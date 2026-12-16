@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skickat är inte överlämnat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  en eftertänksam fackbok om vården: lugn, saklig, personlig i berättelserna
+   IDEA   omslagets kedja: prickar som hänger ihop, en korallpil, och en tom ring där överlämningen brister
+   PICTURE läsvägen: bokens 29 avsnitt som en kedja under titeln; lästa avsnitt fylls, nästa avsnitt har pilen framför sig
+   COLOUR omslagets djupgröna #224040 i stora fält, gräddvitt #f1ebdf på grönt, korall #d9694b som enda accent, vit läsyta; natt i grönt
+   TYPE   Source Serif 4 tunn för titlar och brödtext som på omslaget, Source Sans 3 i spärrade versaler för namn och delar
+   LAYOUT grönt titelfält med kedjan i botten, två läsvägar, innehåll per del; läsläge i en spalt med källor som går att öppna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#152a2a);--ink:light-dark(#1b2a2a,#efe9dc);--mute:light-dark(#5c6b69,#a9b8b4);--line:light-dark(#e1e5e2,#2b4443);--panel:light-dark(#f3f5f2,#1b3333);--g:#224040;--g2:#2b4d4d;--cream:#f1ebdf;--sage:#9db3ad;--coral:#d9694b;--acc:light-dark(#b8512f,#f08a6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.caps{font:600 14px/1.3 "Source Sans 3",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.green{background:var(--g);color:var(--cream)}
+/* omslagsfältet */
+.hero{padding-bottom:clamp(28px,4vw,48px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero .au{color:var(--sage);margin:0 0 clamp(28px,5vw,64px)}
+.hero h1{font:300 clamp(54px,8.6vw,118px)/1.02 "Source Serif 4",serif;letter-spacing:-.015em;margin:0}
+.hero .sub{font:italic 300 clamp(20px,2.4vw,28px)/1.35 "Source Serif 4",serif;color:#dfe5df;margin:clamp(22px,4vw,44px) 0 0}
+.quote{border-top:2px solid var(--coral);padding-top:18px;font:italic 300 19px/1.55 "Source Serif 4",serif;color:#e4e7e1;margin:0}
+.quote cite{display:block;font:600 13px/1.4 "Source Sans 3",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-style:normal;margin-top:10px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{font:600 16px/1 "Source Sans 3",sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--cream);background:var(--cream);color:var(--g);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn:focus-visible,.dot:focus-visible,.tab:focus-visible,.ctl:focus-visible,.nav button:focus-visible,.toc a:focus-visible,.cite a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+/* kedjan */
+.chain{margin-top:clamp(40px,6vw,72px)}
+.chain .row{display:flex;align-items:center;gap:0;padding:14px 0 6px}
+.chain .seg{flex:1 1 0;height:2px;background:color-mix(in srgb,var(--cream) 55%,transparent);min-width:4px}
+.chain .arrow{flex:1.6 1 0;height:2px;background:var(--coral);position:relative;min-width:20px}
+.chain .arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--coral);border-right:0}
+.dot{flex:none;border:0;padding:0;border-radius:50%;cursor:pointer;background:var(--cream);width:var(--d);height:var(--d);transition:transform .15s}
+.dot.open{background:transparent;box-shadow:inset 0 0 0 2px var(--cream)}
+.dot:hover{transform:scale(1.25)}
+.chain .lbl{display:flex;font:600 12px/1.3 "Source Sans 3",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.chain .lbl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:8px}
+.chain .tip{min-height:52px;margin-top:10px;font:400 17px/1.4 "Source Serif 4",serif;color:#e4e7e1}
+.chain .tip b{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-right:8px}
+/* läsvägar */
+h2{font:300 clamp(32px,4.4vw,48px)/1.1 "Source Serif 4",serif;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 22px;max-width:62ch;font-size:18px}
+.ways{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.blurb p{margin:0 0 14px;max-width:36em}
+.blurb .q{font:italic 300 23px/1.45 "Source Serif 4",serif;color:var(--ink)}
+.tabs{display:grid;gap:10px}
+.tab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;min-height:64px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.tab b{font:600 17px "Source Sans 3",sans-serif;display:block}
+.tab small{font-size:15.5px;color:var(--mute);line-height:1.35;display:block}
+.tab .n{font:600 14px "Source Sans 3",sans-serif;color:var(--mute);white-space:nowrap}
+.tab[aria-pressed=true]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+:root[data-theme=dark] .tab[aria-pressed=true]{border-color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-pressed=true]{border-color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}}
+.mini{display:flex;align-items:center;gap:3px}
+.mini i{width:9px;height:9px;border-radius:50%;background:var(--g);display:block}
+.mini i.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--g)}
+:root[data-theme=dark] .mini i{background:var(--cream)}:root[data-theme=dark] .mini i.o{background:transparent;box-shadow:inset 0 0 0 1.5px var(--cream)}
+/* innehåll */
+.toc{border-top:1px solid var(--line)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.pcard{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pcard header{background:var(--g);color:var(--cream);padding:16px 18px 18px}
+.pcard header .caps{color:var(--sage);font-size:12.5px}
+.pcard header h3{font:300 27px/1.15 "Source Serif 4",serif;margin:6px 0 0}
+.pcard ol{list-style:none;margin:0;padding:6px 18px 12px}
+.toc a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:9px 0;text-decoration:none;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.toc li:last-child a{border-bottom:0}
+.toc a .n{font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.toc a .m{font:500 13px "Source Sans 3",sans-serif;color:var(--mute);white-space:nowrap}
+.toc a .t i{font-style:italic;color:var(--acc)}
+.toc a:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--coral)}
+.toc a.read .m::before{content:"● ";color:var(--coral)}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 28px;margin-top:26px}
+.side a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px}
+.side a span{font:500 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.about{border-top:1px solid var(--line)}
+.about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 12px;font-size:16.5px;color:var(--mute);max-width:60ch}
+.foot{font:500 14px "Source Sans 3",sans-serif}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+/* läsläge */
+.reader{display:none}
+body.reading .home{display:none}
+body.reading .reader{display:block}
+.bar{position:sticky;top:0;z-index:5;background:var(--g);color:var(--cream)}
+.bar .in{max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);display:flex;align-items:center;gap:8px;font:600 15px/1.2 "Source Sans 3",sans-serif}
+.bar .where{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{min-width:44px;min-height:44px;border:1.5px solid color-mix(in srgb,var(--cream) 35%,transparent);border-radius:10px;background:transparent;color:var(--cream);cursor:pointer;font:600 15px/1 "Source Sans 3",sans-serif;padding:0 10px}
+.prog{height:3px;background:var(--coral);width:0}
+.page{max-width:34em;margin:0 auto;padding:clamp(32px,6vw,80px) 20px 40px}
+.chead{margin-bottom:40px}
+.chead .caps{color:var(--mute);font-size:13px}
+.chead .num{font:300 64px/1 "Source Serif 4",serif;color:var(--coral);margin:18px 0 0}
+.chead h1{font:300 clamp(36px,6vw,54px)/1.08 "Source Serif 4",serif;letter-spacing:-.01em;margin:14px 0 14px;text-wrap:balance}
+.chead .meta{font:500 14px "Source Sans 3",sans-serif;color:var(--mute);margin:0;display:flex;gap:14px;flex-wrap:wrap}
+.chead .rule{width:72px;height:2px;background:var(--coral);margin-top:22px}
+.text{font-size:calc(var(--fs,19)*1px);line-height:1.66}
+.text p{margin:0 0 .9em;hyphens:auto}
+.text h2,.text h3{font:600 1.1em/1.3 "Source Serif 4",serif;margin:1.6em 0 .5em;letter-spacing:0}
+.text blockquote{margin:1.4em 0;padding-left:20px;border-left:2px solid var(--coral);font-style:italic}
+.text ul,.text ol{padding-left:1.3em;margin:0 0 1em}
+.text li{margin:.25em 0}
+.text hr{border:0;margin:2em auto;width:72px;height:2px;background:var(--line)}
+.text figure{margin:2em 0}
+.text figure img{max-width:100%;height:auto;display:block;border-radius:6px}
+.text figcaption{font:italic 400 16px/1.45 "Source Serif 4",serif;color:var(--mute);margin-top:10px}
+.cite{white-space:nowrap;font:600 .62em/1 "Source Sans 3",sans-serif;vertical-align:.45em;color:var(--acc)}
+.cite a{text-decoration:none;padding:2px 1px}
+.cite a:hover{text-decoration:underline}
+.srcs{margin-top:48px;border-top:1px solid var(--line);padding-top:18px}
+.srcs h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.srcs ol,.refs ol{list-style:none;margin:0;padding:0}
+.srcs li,.refs li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px;padding:7px 0;font-size:15.5px;line-height:1.45;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.srcs li b,.refs li b{font:600 13px/1.9 "Source Sans 3",sans-serif;color:var(--acc)}
+.refs li:target{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:56px}
+.nav button{min-height:68px;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 16px;cursor:pointer;font:400 17px/1.3 "Source Serif 4",serif}
+.nav button small{display:block;font:600 12px "Source Sans 3",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.nav .nx{text-align:right}
+.nav button:disabled{visibility:hidden}
+.mode{font:500 14px/1.4 "Source Sans 3",sans-serif;color:var(--mute);text-align:center;margin-top:14px}
+#pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));z-index:9;background:var(--g);color:var(--cream);border-radius:14px;padding:16px 18px 14px;box-shadow:0 14px 40px rgba(0,0,0,.3);display:none;font-size:16px;line-height:1.5}
+#pop b{font:600 13px "Source Sans 3",sans-serif;letter-spacing:.16em;color:var(--sage);display:block;margin-bottom:6px}
+#pop a{color:var(--cream);overflow-wrap:anywhere}
+#pop button{position:absolute;right:8px;top:8px;min-width:40px;min-height:40px;border:0;background:transparent;color:var(--cream);cursor:pointer;font-size:20px}
+
+/* samtycke och återkoppling */
+.consent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));z-index:20;background:var(--g);color:var(--cream);border-radius:16px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3);font-size:16px;line-height:1.5}
+.consent h2{font:300 24px/1.2 "Source Serif 4",serif;margin:0 0 6px;color:var(--cream)}
+.consent p{margin:0 0 12px;color:#e4e7e1}
+.consent .row2{display:flex;flex-wrap:wrap;gap:10px}
+.consent button{min-height:46px;padding:0 20px;border-radius:999px;font:600 16px/1 "Source Sans 3",sans-serif;cursor:pointer;border:1.5px solid var(--cream)}
+.consent .yes{background:var(--cream);color:var(--g)}
+.consent .no{background:transparent;color:var(--cream)}
+.fb{margin-top:48px}
+.fbbox{border:1.5px solid var(--line);border-top:3px solid var(--coral);border-radius:14px;padding:20px;background:var(--panel)}
+.fbbox h3{font:300 28px/1.15 "Source Serif 4",serif;margin:0 0 4px}
+.fbbox .lead{margin:0 0 14px;color:var(--mute);font-size:16px}
+.fbbox .q{font:600 16px/1.35 "Source Sans 3",sans-serif;margin:18px 0 8px}
+.scale{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.scale button,.roles button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font:600 15px "Source Sans 3",sans-serif;color:var(--ink);cursor:pointer}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.roles button{padding:0 14px;border-radius:999px}
+.scale button[aria-pressed=true],.roles button[aria-pressed=true]{background:var(--g);color:var(--cream);border-color:var(--g)}
+.ends{display:flex;justify-content:space-between;gap:12px;font:500 13px/1.3 "Source Sans 3",sans-serif;color:var(--mute);margin-top:6px}
+.fbbox label{display:block;font:600 16px/1.35 "Source Sans 3",sans-serif;margin:18px 0 8px}
+.fbbox label small{font-weight:500;color:var(--mute)}
+.fbbox textarea,.fbbox input[type=email]{width:100%;font:17px/1.5 "Source Serif 4",serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fbbox .chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.fbbox .chk label{margin:0;font-weight:500}
+.fbbox .chk input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--g)}
+.fbbox .send{margin-top:18px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--g);color:var(--cream);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.fbmsg{font:600 15px/1.4 "Source Sans 3",sans-serif;margin:12px 0 0;min-height:1.4em}
+.fbbox :focus-visible,.consent :focus-visible,.foot button:focus-visible,.foot a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 22px;width:100%}
+.foot .links a,.foot .links button{font:600 14px "Source Sans 3",sans-serif;color:var(--cream);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.foot details{width:100%;max-width:72ch;color:#dfe5df}
+.foot summary{cursor:pointer;font:600 14px "Source Sans 3",sans-serif;padding:6px 0}
+.foot details p{font:400 15px/1.5 "Source Serif 4",serif;margin:6px 0}
+@media(max-width:900px){.hero .top,.ways,.about .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar .hide{display:none}.chain .lbl{display:none}.dot{width:calc(var(--d)*.5);height:calc(var(--d)*.5)}.dot.open{box-shadow:inset 0 0 0 1.5px var(--cream)}.chain .seg{min-width:2px}.chain .arrow{min-width:14px}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+</style>
+</head>
+<body>
+<div class="home">
+  <header class="green hero band">
+    <div class="wrap">
+      <p class="caps au">Björn Arvidsson</p>
+      <div class="top">
+        <div>
+          <h1>Skickat<br>är inte<br>överlämnat</h1>
+          <p class="sub">När vårdens delar fungerar<br>men helheten brister</p>
+        </div>
+        <div>
+          <blockquote class="quote">”Vården ser mer än tidigare, den kan mer än tidigare och den lovar betydligt mer än tidigare. Därför räcker det inte att fråga hur vården ska göra mer. Vi måste fråga hur vården blev så svår att hålla samman.”<cite>Björn Arvidsson</cite></blockquote>
+          <div class="cta">
+            <button class="btn" id="go">Börja läsa</button>
+            <button class="btn ghost" id="resume" hidden>Fortsätt</button>
+          </div>
+        </div>
+      </div>
+      <div class="chain" aria-label="Läsvägen genom boken">
+        <div class="row" id="chain"></div>
+        <div class="lbl" id="clbl"></div>
+        <div class="tip" id="ctip"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="wrap ways">
+      <div class="blurb">
+        <h2>Vad behöver förändras runt framstegen?</h2>
+        <p class="q">Vården räddar fler liv, ser mer och kan ibland bespara människor behandling. Vad behöver förändras runt dessa framsteg för att de ska få fullt värde i livet?</p>
+        <p>Genom Eva och Mats, läkaren, chefen, tjänstepersonen och politikern undersöker Björn Arvidsson hur medicinska möjligheter möter uppdrag, tidböcker och budgetar. Berättelserna möter forskning om kunskap, organisation och styrning. Framstegen kan kräva ett längre åtagande, ett annat arbete eller modet att avsluta det som inte längre behövs.</p>
+        <p>Boken följer vad som krävs för att information ska bli handling och ansvar ska fungera över gränser. Den riktar sig till dig som arbetar i, leder, styr eller försöker förstå hälso- och sjukvården.</p>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(26px,3vw,34px)">Välj läsväg</h2>
+        <p class="lede">Varje del börjar med en berättelse och fortsätter med kapitel som prövar den mot forskningen. Du kan läsa allt i ordning eller följa en av trådarna.</p>
+        <div class="tabs" id="tabs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toc band" id="innehall">
+    <div class="wrap">
+      <h2>Innehåll</h2>
+      <p class="lede" id="stats"></p>
+      <div class="parts" id="parts"></div>
+      <div class="side" id="side"></div>
+    </div>
+  </section>
+
+  <section class="about band">
+    <div class="wrap cols">
+      <div>
+        <h2 style="font-size:clamp(26px,3vw,34px)">Om berättelserna</h2>
+        <p>Personerna, verksamheterna och dokumenten i bokens berättelser är påhittade. Även verksamhetssiffrorna i dessa scener är konstruerade för berättelsen. Situationerna gestaltar återkommande problem; de är inte fallstudier eller belägg för hur vanligt ett problem är. Berättelsen i prologen är verklig.</p>
+      </div>
+      <div>
+        <h2 style="font-size:clamp(26px,3vw,34px)">Om arbetet</h2>
+        <p>Jag har använt AI som bollplank och som stöd för struktur och språklig bearbetning. Jag ansvarar som författare för textens sakuppgifter, källor och slutsatser.</p>
+        <p>Format i tryck: 150 × 220 mm.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="green band foot">
+    <div class="wrap">
+      <div class="links"><a href="#synpunkter">Lämna synpunkter på boken</a><button type="button" id="cToggle">Läsarstatistik: <span id="cState">ej vald</span></button></div>
+      <details><summary>Om mätningen</summary>
+        <p>Om du säger ja sparas anonymt vilka avsnitt du öppnar, hur länge du läser aktivt, hur långt du kommer, om du hoppar i boken, vilka källor du öppnar, vilken sorts enhet du använder och vilken sida som länkade hit. Du får ett slumpat nummer som bara finns i din webbläsare. Inget namn och ingen e-post sparas.</p>
+        <p>Synpunkter som du skickar sparas även om du har sagt nej till statistiken. E-postadressen sparas bara om du själv fyller i den och kryssar i att du får kontaktas.</p>
+        <p>Uppgifterna lagras hos databastjänsten Supabase inom EU, och bara författaren kan läsa dem. Supabase kan som alla webbtjänster se IP-adresser i sina tekniska loggar.</p>
+      </details>
+      <span class="caps" style="color:var(--sage)">Björn Arvidsson</span><span>© Björn Arvidsson 2026</span></div>
+  </footer>
+</div>
+
+<div class="reader">
+  <div class="bar">
+    <div class="in">
+      <button class="ctl" id="home" aria-label="Till innehåll">☰</button>
+      <span class="where" id="where"></span>
+      <button class="ctl hide" id="smaller" aria-label="Mindre text">A−</button>
+      <button class="ctl hide" id="bigger" aria-label="Större text">A+</button>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <article class="page">
+    <header class="chead" id="chead"></header>
+    <div class="text" id="text"></div>
+    <div id="srcs"></div>
+    <section class="fb" id="fb"></section>
+    <div class="nav" id="navrow"><button id="prev"></button><button id="next" class="nx"></button></div>
+    <p class="mode" id="mode"></p>
+  </article>
+</div>
+<div class="consent" id="consent" hidden role="dialog" aria-labelledby="cTitle">
+  <h2 id="cTitle">Får vi se hur boken läses?</h2>
+  <p>Författaren vill förstå var läsare stannar upp, vad som bär och vem boken når. Säger du ja sparas anonymt vilka avsnitt du öppnar och ungefär hur länge och hur långt du läser. Inga namn, ingen e-post. Du kan ändra dig längst ner på startsidan.</p>
+  <div class="row2"><button class="yes" id="cYes">Ja, gärna</button><button class="no" id="cNo">Nej tack</button></div>
+</div>
+<div id="pop" role="dialog" aria-live="polite"><button id="popX" aria-label="Stäng">×</button><b id="popN"></b><div id="popT"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=s=>esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,)])/g,'<a href="$1">$1</a>').replace(/doi:(10\.[^\s<]+[^\s<.,)])/g,'<a href="https://doi.org/$1">doi:$1</a>');
+const store={get(k,d){try{const v=localStorage.getItem('skickat.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('skickat.'+k,JSON.stringify(v))}catch(e){}}};
+const ROM=['','I','II','III','IV','V'];
+let B=null,S=[],way=store.get('way','alla'),cur=-1,fs=store.get('fs',19),read=new Set(store.get('read',[]));
+const WAYS=[
+ {id:'alla',t:'Hela boken',d:'Prolog, alla fem delar, avslutning och efterord i ordning.',f:s=>s.kind!=='om'},
+ {id:'berattelse',t:'Berättelsen om Eva och Mats',d:'Prologen och de fem berättelser som öppnar varje del.',f:s=>['prolog','intro'].includes(s.kind)},
+ {id:'kapitel',t:'Kapitlen',d:'De nitton kapitlen, med frågor och forskning, utan berättelserna.',f:s=>s.kind==='kap'}
+];
+const order=()=>S.map((s,i)=>i).filter(i=>WAYS.find(w=>w.id===way).f(S[i]));
+const mins=s=>Math.max(1,Math.round(s.words/220));
+const label=s=>s.kind==='kap'?'Kapitel '+s.num:s.kind==='intro'?'Del '+ROM[s.part]+' · Berättelse':s.title;
+const nextUnread=()=>{const o=order();return o.find(i=>!read.has(i))??-1};
+
+/* ---- läsarstatistik (bara efter samtycke) ---- */
+const SB='https://ojbpedwquhfzolkdcxkv.supabase.co',KEY='sb_publishable_AsAkvL5wVrXzxSCmE5z8gA_GHhu7M9V';
+const uuid=()=>{try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}};
+if(/[?&]jag(=|&|$)/.test(location.search))store.set('me',true);
+if(/[?&]intejag(=|&|$)/.test(location.search))store.set('me',false);
+const ME=store.get('me',false);
+const post=(table,rows)=>{try{return fetch(SB+'/rest/v1/'+table,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rows),keepalive:true})}catch(e){return Promise.reject(e)}};
+const T={q:[],via:null,ord:null,act:0,dep:0,par:0,fin:new Set(store.get('fin',[])),lastIn:Date.now(),started:false,fontSent:false,_s:null,
+  on(){return store.get('consent',null)==='yes'},
+  rid(){let r=store.get('rid',null);if(!r){r=uuid();store.set('rid',r)}return r},
+  sid(){const now=Date.now();try{let s=JSON.parse(sessionStorage.getItem('skickat.sid')||'null');if(!s||now-s.t>30*60000)s={id:uuid(),t:now};s.t=now;sessionStorage.setItem('skickat.sid',JSON.stringify(s));return s.id}catch(e){return this._s||(this._s=uuid())}},
+  push(type,o={}){
+    if(!this.on())return;
+    const data=Object.assign({},o.data||{});if(ME)data.test=true;
+    this.q.push({reader:this.rid(),session:this.sid(),type,ord:o.ord??null,from_ord:o.from??null,via:o.via??null,active_s:o.act??null,depth:o.dep??null,para:o.par??null,data:Object.keys(data).length?data:null});
+    if(this.q.length>=25)this.flush();
+  },
+  flush(){if(!this.q.length)return;const rows=this.q.splice(0);post('skk_events',rows).catch(()=>{})},
+  start(){
+    if(this.started||!this.on())return;this.started=true;
+    const w=innerWidth,touch=matchMedia('(pointer:coarse)').matches;
+    const dev=touch?(Math.min(w,innerHeight)>=600?'surfplatta':'mobil'):'dator';
+    let ref='';try{if(document.referrer){const h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)ref=h.replace(/^www\./,'').slice(0,60)}}catch(e){}
+    const p=new URLSearchParams(location.search);
+    this.push('start',{data:{device:dev,ref:ref||(p.get('utm_source')||'').slice(0,60),entry:(location.hash.slice(1)||'start').slice(0,20)}});
+  },
+  commit(){if(this.ord&&(this.act>0||this.dep>0)){this.push('read',{ord:this.ord,act:Math.min(900,this.act),dep:this.dep,par:Math.min(3000,this.par)});this.act=0}},
+  open(i){if(!this.on())return;this.start();this.commit();const from=this.ord;this.ord=i+1;this.act=0;this.dep=0;this.par=0;this.push('open',{ord:this.ord,from,via:(this.via||'länk').slice(0,16)});this.via=null},
+  leave(){this.commit();this.ord=null;this.via=null;this.flush()},
+  depth(f){
+    if(!this.ord||!this.on())return;
+    const d=Math.round(f*100);if(d>this.dep)this.dep=d;
+    const lim=innerHeight*.5;let n=0;for(const p of $('text').children){if(p.getBoundingClientRect().top<lim)n++;else break}
+    if(n>this.par)this.par=n;
+    if(d>=95&&!this.fin.has(this.ord)){this.fin.add(this.ord);store.set('fin',[...this.fin]);this.commit();this.push('finish',{ord:this.ord,dep:d,par:this.par})}
+  },
+  tick(){if(this.ord&&document.visibilityState==='visible'&&Date.now()-this.lastIn<60000){this.act++;if(this.act>=60)this.commit()}}
+};
+setInterval(()=>T.tick(),1000);
+setInterval(()=>T.flush(),15000);
+['scroll','keydown','pointerdown','pointermove','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{T.lastIn=Date.now()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){T.commit();T.flush()}else T.lastIn=Date.now()});
+addEventListener('pagehide',()=>{T.commit();T.flush()});
+
+function consentUI(){
+  const c=store.get('consent',null);
+  $('consent').hidden=c!==null;
+  $('cState').textContent=c==='yes'?'på':c==='no'?'av':'ej vald';
+}
+function setConsent(v){
+  store.set('consent',v);consentUI();
+  if(v==='yes'&&cur>=0){T.via='samtycke';T.open(cur)}
+  if(v==='no'){T.q=[];T.ord=null}
+}
+
+/* ---- återkoppling ---- */
+const ROLES=['Läkare','Sjuksköterska eller barnmorska','Annan vårdprofession','Chef i vården','Tjänsteperson eller förvaltning','Förtroendevald politiker','Patient eller närstående','Forskare eller student','Annat'];
+function scale(name,n,from,lo,hi){
+  let b='';for(let v=from;v<from+n;v++)b+=`<button type="button" data-s="${name}" data-v="${v}" aria-pressed="false">${v}</button>`;
+  return `<div class="scale" style="--n:${n}" role="group">${b}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
+}
+function partCard(p){
+  const pt=B.parts[p-1];
+  return `<div class="fbbox" data-kind="part" data-part="${p}">
+    <h3>Del ${ROM[p]} är slut</h3><p class="lead">${esc(pt.title)}. Två snabba frågor innan du läser vidare.</p>
+    <p class="q">Hur väl känner du igen det som beskrivs i den här delen?</p>${scale('rating',5,1,'Inte alls','Mycket väl')}
+    <label for="fb-q1">Något du vill säga om delen? <small>Frivilligt</small></label><textarea id="fb-q1" data-f="q1" rows="3" maxlength="3000"></textarea>
+    <button type="button" class="send">Skicka</button><p class="fbmsg" role="status"></p></div>`;
+}
+function survey(){
+  return `<div class="fbbox" data-kind="end">
+    <h3>Vad tyckte du?</h3><p class="lead">Dina svar hjälper författaren att förstå vem boken når och vad den gör. Svara på det du vill, allt är frivilligt.</p>
+    <p class="q">Vad tyckte du om boken som helhet?</p>${scale('rating',5,1,'Inte alls bra','Mycket bra')}
+    <p class="q">Hur troligt är det att du skulle rekommendera boken till en kollega?</p>${scale('nps',11,0,'Inte alls troligt','Mycket troligt')}
+    <p class="q">Vilken roll har du?</p><div class="roles">${ROLES.map(r=>`<button type="button" data-role="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('')}</div>
+    <label for="fb-q1">Vad tar du med dig från boken?</label><textarea id="fb-q1" data-f="q1" rows="3" maxlength="3000"></textarea>
+    <label for="fb-q2">Vad håller du inte med om, eller vad saknas?</label><textarea id="fb-q2" data-f="q2" rows="3" maxlength="3000"></textarea>
+    <label for="fb-q3">Något annat du vill säga till författaren?</label><textarea id="fb-q3" data-f="q3" rows="3" maxlength="3000"></textarea>
+    <label for="fb-mail">E-post <small>Frivilligt, bara om du vill bli kontaktad</small></label><input type="email" id="fb-mail" maxlength="200" autocomplete="email">
+    <div class="chk"><input type="checkbox" id="fb-ok"><label for="fb-ok">Författaren får kontakta mig om mina svar.</label></div>
+    <button type="button" class="send">Skicka svaren</button><p class="fbmsg" role="status"></p></div>`;
+}
+function fbCard(i){
+  const s=S[i];let h='';
+  if(s.kind==='efter')h=store.get('fbend',false)?'':survey();
+  else if(s.part){const last=S.reduce((m,x,j)=>x.part===s.part?j:m,-1);if(i===last&&!store.get('fbp'+s.part,false))h=partCard(s.part)}
+  $('fb').innerHTML=h;
+}
+function surveyPage(){
+  T.leave();cur=-3;document.body.classList.add('reading');hidePop();
+  $('chead').innerHTML='<p class="caps">Skickat är inte överlämnat</p><h1>Synpunkter</h1><p class="meta"><span>Tar ett par minuter</span></p><div class="rule"></div>';
+  $('text').innerHTML='';$('srcs').innerHTML='';$('fb').innerHTML=survey();$('where').textContent='Synpunkter';
+  $('navrow').hidden=true;$('mode').textContent='';$('prog').style.width='0';window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('.scale button,.roles button');
+  if(sb){sb.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sb?'true':'false'));return}
+  const send=e.target.closest('.fbbox .send');if(!send)return;
+  const box=send.closest('.fbbox'),msg=box.querySelector('.fbmsg');
+  const val=n=>{const b=box.querySelector(`.scale button[data-s="${n}"][aria-pressed="true"]`);return b?+b.dataset.v:null};
+  const txt=f=>{const t=box.querySelector(`[data-f="${f}"]`);return t&&t.value.trim()?t.value.trim().slice(0,3000):null};
+  const rb=box.querySelector('.roles button[aria-pressed="true"]');
+  const okEl=box.querySelector('#fb-ok'),mailEl=box.querySelector('#fb-mail');
+  const ok=!!(okEl&&okEl.checked),mail=mailEl&&mailEl.value.trim()?mailEl.value.trim().slice(0,200):null;
+  const row={reader:T.on()?T.rid():null,kind:box.dataset.kind,part:box.dataset.part?+box.dataset.part:null,rating:val('rating'),nps:val('nps'),role:rb?rb.dataset.role:null,q1:txt('q1'),q2:txt('q2'),q3:txt('q3'),email:ok&&mail?mail:null,contact_ok:ok&&!!mail,test:ME};
+  if(row.rating==null&&row.nps==null&&!row.role&&!row.q1&&!row.q2&&!row.q3){msg.textContent='Välj ett svar eller skriv något först.';return}
+  if(ok&&!mail){msg.textContent='Fyll i din e-post, eller ta bort krysset.';return}
+  send.disabled=true;msg.textContent='Skickar…';
+  post('skk_feedback',[row]).then(r=>{
+    if(!r.ok)throw new Error(r.status);
+    if(row.kind==='part')store.set('fbp'+row.part,true);else store.set('fbend',true);
+    box.innerHTML=`<h3>Tack!</h3><p class="lead" style="margin:0">${row.kind==='part'?'Läs vidare när du vill.':'Dina svar har kommit fram till författaren.'}</p>`;
+  }).catch(()=>{send.disabled=false;msg.textContent='Det gick inte att skicka just nu. Försök igen om en stund.'});
+});
+
+function chain(){
+  const nu=nextUnread();
+  let h='',lbl='';
+  S.forEach((s,i)=>{
+    if(i>0)h+=(i===nu?'<span class="arrow"></span>':'<span class="seg"></span>');
+    const d=s.kind==='intro'?28:s.kind==='kap'?16:20;
+    h+=`<button class="dot${read.has(i)?'':' open'}" style="--d:${d}px" data-i="${i}" aria-label="${esc(label(s)+': '+s.title)}"></button>`;
+  });
+  $('chain').innerHTML=h;
+  // etiketter per del, proportionerligt
+  const groups=[['Inledning',S.filter(s=>!s.part&&['prolog','forord'].includes(s.kind)).length]];
+  B.parts.forEach(p=>groups.push([ROM[p.n]+' '+p.title,S.filter(s=>s.part===p.n).length]));
+  groups.push(['Slut',S.filter(s=>['slut','efter','om'].includes(s.kind)).length]);
+  $('clbl').innerHTML=groups.map(g=>`<span style="flex:${g[1]} 1 0">${esc(g[0])}</span>`).join('');
+  const k=nu>=0?nu:0;tip(k,nu>=0?'Nästa':'');
+}
+function tip(i,pre){const s=S[i];$('ctip').innerHTML=`<b>${esc(pre||label(s))}</b>${esc(s.kind==='intro'?s.title+' (berättelse)':s.title)} · ${mins(s)} min${read.has(i)?' · läst':''}`}
+function tabs(){
+  $('tabs').innerHTML=WAYS.map(w=>{const o=S.filter(w.f);return `<button class="tab" data-w="${w.id}" aria-pressed="${way===w.id}"><span class="mini">${o.slice(0,7).map((s,j)=>`<i class="${j%3===2?'o':''}"></i>`).join('')}</span><span><b>${esc(w.t)}</b><small>${esc(w.d)}</small></span><span class="n">${o.length} avsnitt · ${Math.round(o.reduce((a,s)=>a+s.words,0)/220/60*10)/10} h</span></button>`}).join('');
+}
+function toc(){
+  $('parts').innerHTML=B.parts.map(p=>{const ss=S.map((s,i)=>[s,i]).filter(([s])=>s.part===p.n);return `<article class="pcard"><header><span class="caps">Del ${ROM[p.n]}</span><h3>${esc(p.title)}</h3></header><ol>`+
+    ss.map(([s,i])=>`<li><a href="#${s.id}" class="${read.has(i)?'read':''}"><span class="n">${s.kind==='kap'?esc(s.num):''}</span><span class="t">${s.kind==='intro'?'<i>Berättelse</i>':esc(s.title)}</span><span class="m">${mins(s)} min</span></a></li>`).join('')+'</ol></article>'}).join('');
+  const side=S.map((s,i)=>[s,i]).filter(([s])=>!s.part);
+  $('side').innerHTML=side.map(([s,i])=>`<a href="#${s.id}"><span style="font:inherit;color:inherit">${esc(s.title)}</span><span>${mins(s)} min</span></a>`).join('')+`<a href="#referenser"><span style="font:inherit;color:inherit">Referenser</span><span>${Object.keys(B.refs).length} källor</span></a>`;
+  const w=S.reduce((a,s)=>a+s.words,0);
+  $('stats').textContent=`${w.toLocaleString('sv-SE')} ord · ungefär ${Math.round(w/220/60)} timmars läsning · ${read.size} av ${S.length} avsnitt lästa`;
+}
+function home(){
+  T.leave();document.body.classList.remove('reading');cur=-1;
+  chain();tabs();toc();
+  const nu=nextUnread(),last=store.get('last',-1);
+  $('resume').hidden=!(last>=0);
+  if(last>=0)$('resume').textContent=nu>=0&&read.has(last)?'Fortsätt: '+S[nu].title:'Fortsätt: '+S[last].title;
+}
+function head(s){
+  const pl=s.part?`Del ${ROM[s.part]} · ${esc(B.parts[s.part-1].title)}`:'Skickat är inte överlämnat';
+  if(s.kind==='kap')return `<p class="caps">${pl}</p><p class="num">${esc(s.num)}</p><h1>${esc(s.title)}</h1><p class="meta"><span>${mins(s)} min</span>${s.html.includes('class="cite"')?`<span>${new Set([...s.html.matchAll(/data-ref="(\d+)"/g)].map(m=>m[1])).size} källor</span>`:''}</p><div class="rule"></div>`;
+  if(s.kind==='intro')return `<p class="caps">${pl}</p><h1>${esc(s.title)}</h1><p class="meta"><span>Berättelse</span><span>${mins(s)} min</span></p><div class="rule"></div>`;
+  return `<p class="caps">${pl}</p><h1>${esc(s.title)}</h1><p class="meta"><span>${mins(s)} min</span></p><div class="rule"></div>`;
+}
+function srcs(s){
+  const ns=[...new Set([...s.html.matchAll(/data-ref="(\d+)"/g)].map(m=>+m[1]))];
+  return ns.length?`<section class="srcs"><h2>Källor i ${s.kind==='kap'?'kapitlet':'avsnittet'}</h2><ol>${ns.map(n=>`<li><b>${n}</b><span>${link(B.refs[n])}</span></li>`).join('')}</ol></section>`:'';
+}
+function setNav(o,k){
+  const pv=k>0?o[k-1]:-1,nx=k>=0&&k<o.length-1?o[k+1]:-1;
+  $('prev').disabled=pv<0;$('next').disabled=nx<0;
+  if(pv>=0)$('prev').innerHTML=`<small>← ${esc(label(S[pv]))}</small>${esc(S[pv].title)}`;
+  if(nx>=0)$('next').innerHTML=`<small>${esc(label(S[nx]))} →</small>${esc(S[nx].title)}`;
+}
+function open(i){
+  const s=S[i];if(!s)return;
+  cur=i;document.body.classList.add('reading');hidePop();$('navrow').hidden=false;
+  $('chead').innerHTML=head(s);
+  $('text').innerHTML=s.html;
+  $('srcs').innerHTML=srcs(s);
+  $('where').textContent=label(s)+(s.kind==='kap'||s.kind==='intro'?' · '+s.title:'');
+  const o=order(),k=o.indexOf(i);
+  setNav(o,k);
+  const w=WAYS.find(x=>x.id===way);
+  $('mode').textContent=k<0?'Det här avsnittet ingår inte i den läsväg du valt.':way==='alla'?'Du läser i bokens ordning.':`Du följer ”${w.t}”: ${k+1} av ${o.length}.`;
+  store.set('last',i);fbCard(i);window.scrollTo(0,0);T.open(i);prog();
+}
+function refsPage(){
+  T.leave();T.start();T.push('refs');cur=-2;document.body.classList.add('reading');hidePop();$('fb').innerHTML='';$('navrow').hidden=false;
+  $('chead').innerHTML=`<p class="caps">Skickat är inte överlämnat</p><h1>Referenser</h1><p class="meta"><span>${Object.keys(B.refs).length} källor, numrerade som i texten</span></p><div class="rule"></div>`;
+  $('text').innerHTML=`<div class="refs"><ol>${Object.entries(B.refs).map(([n,t])=>`<li id="ref-${n}"><b>${n}</b><span>${link(t)}</span></li>`).join('')}</ol></div>`;
+  $('srcs').innerHTML='';$('where').textContent='Referenser';
+  $('prev').disabled=true;$('next').disabled=true;$('mode').textContent='';
+  window.scrollTo(0,0);$('prog').style.width='0';
+}
+function prog(){
+  if(cur<0)return;
+  const t=$('text'),r=t.getBoundingClientRect(),h=t.offsetHeight-innerHeight*.6;
+  const f=Math.min(1,Math.max(0,-r.top/Math.max(1,h)));
+  $('prog').style.width=(f*100)+'%';
+  if(f>.95&&!read.has(cur)){read.add(cur);store.set('read',[...read])}
+  T.depth(f);
+}
+function showPop(n){$('popN').textContent='KÄLLA '+n;$('popT').innerHTML=link(B.refs[n]||'');$('pop').style.display='block'}
+function hidePop(){$('pop').style.display='none'}
+function route(){
+  if(!B)return;
+  const h=location.hash.slice(1);
+  if(h==='referenser'||h.startsWith('ref-')){refsPage();if(h.startsWith('ref-')){const el=document.getElementById(h);el&&el.scrollIntoView({block:'center'})}return}
+  if(h==='synpunkter'){surveyPage();return}
+  const i=S.findIndex(s=>s.id===h);
+  if(i>=0)open(i);else home();
+}
+function go(i){if(location.hash==='#'+S[i].id)open(i);else location.hash=S[i].id}
+function setFs(v,user){if(user&&!T.fontSent){T.fontSent=true;T.push('font',{data:{fs:v}})}fs=Math.min(24,Math.max(15,v));document.documentElement.style.setProperty('--fs',fs);store.set('fs',fs)}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.cite a');if(c&&cur>=0){e.preventDefault();showPop(+c.dataset.ref);T.push('cite',{ord:cur+1,data:{n:String(c.dataset.ref)}});return}
+  if(e.target.closest('.toc a,.side a'))T.via='innehåll';
+  const d=e.target.closest('.dot');if(d){T.via='kedjan';go(+d.dataset.i);return}
+  const t=e.target.closest('.tab');if(t){way=t.dataset.w;store.set('way',way);T.push('way',{data:{way}});tabs();chain();return}
+  if(!e.target.closest('#pop'))hidePop();
+});
+$('chain').addEventListener('mouseover',e=>{const d=e.target.closest('.dot');if(d)tip(+d.dataset.i)});
+$('chain').addEventListener('focusin',e=>{const d=e.target.closest('.dot');if(d)tip(+d.dataset.i)});
+$('popX').onclick=hidePop;
+$('go').onclick=()=>{T.via='början';const o=order();go(o[0]??0)};
+$('resume').onclick=()=>{T.via='fortsätt';const nu=nextUnread(),last=store.get('last',0);go(read.has(last)&&nu>=0?nu:last)};
+$('home').onclick=()=>{location.hash='innehall'};
+$('prev').onclick=()=>{const o=order(),k=o.indexOf(cur);if(k>0){T.via=T.via||'föregående';go(o[k-1])}};
+$('next').onclick=()=>{T.via=T.via||'nästa';const o=order(),k=o.indexOf(cur);if(k>=0&&k<o.length-1)go(o[k+1]);else if(k<0){const n=o.find(j=>j>cur);if(n!=null)go(n)}};
+$('smaller').onclick=()=>setFs(fs-1,true);
+$('bigger').onclick=()=>setFs(fs+1,true);
+addEventListener('scroll',prog,{passive:true});
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();if(cur<0||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){T.via='tangent';$('next').click()}if(e.key==='ArrowLeft'){T.via='tangent';$('prev').click()}});
+$('cYes').onclick=()=>setConsent('yes');
+$('cNo').onclick=()=>setConsent('no');
+$('cToggle').onclick=()=>{$('consent').hidden=false;$('cYes').focus()};
+consentUI();
+setFs(fs);
+fetch('book.json').then(r=>r.json()).then(d=>{B=d;S=d.sections;route()}).catch(()=>{$('ctip').textContent='Boken kunde inte laddas. Ladda om sidan.'});
+}
+</script>
+</body>
+</html>
