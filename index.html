@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('skickat.theme')||'null');var r=document.documentElement;if(t==='dark'||t==='light')r.dataset.theme=t;if(t==='sepia'){r.dataset.theme='light';r.dataset.sepia=''}}catch(e){}})()</script>
+
 <title>Skickat är inte överlämnat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,6 +175,42 @@ body.reading .reader{display:block}
 @media(max-width:900px){.hero .top,.ways,.about .cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar .hide{display:none}.chain .lbl{display:none}.dot{width:calc(var(--d)*.5);height:calc(var(--d)*.5)}.dot.open{box-shadow:inset 0 0 0 1.5px var(--cream)}.chain .seg{min-width:2px}.chain .arrow{min-width:14px}}
 @media(prefers-reduced-motion:reduce){.dot{transition:none}}
+
+/* LÄSLÄGE, POSITION, PERSONER: sepia ersätter papper och bläck men behåller bokens accentfärger;
+   inställningar i en liten panel under Aa; personerna i en låda från höger som bara visar det läsaren redan läst */
+:root[data-sepia]{--bg:#f4ecd8;--ink:#3a2e1f;--mute:#76654f;--line:#dccfb2;--panel:#ebe0c6}
+:root[data-sepia] body{background:var(--bg)}
+.xpop{position:fixed;right:max(2vw,12px);top:62px;z-index:30;width:min(300px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.25);padding:14px;font:15px/1.4 system-ui,sans-serif}
+.xpop h3{margin:0 0 8px;font:600 13px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.xseg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.xseg button,.xfs button{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font:600 14px/1 system-ui,sans-serif}
+.xseg button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:-2px}
+.xseg .sw{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;border:1px solid rgba(0,0,0,.25)}
+.xfs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;text-align:center}
+.xdrawer{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);z-index:40;background:var(--bg);color:var(--ink);border-left:1.5px solid var(--line);box-shadow:-18px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;font:16px/1.5 system-ui,sans-serif;visibility:hidden}
+.xdrawer.open{transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){.xdrawer{transition:none}}
+.xdh{padding:16px 18px 12px;border-bottom:1.5px solid var(--line)}
+.xdh .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xdh h2{margin:0;font:700 20px/1.2 system-ui,sans-serif}
+.xdh p{margin:6px 0 10px;color:var(--mute);font-size:14px}
+.xdh input{width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:16px system-ui,sans-serif}
+.xx{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font:600 18px/1 system-ui,sans-serif;color:var(--ink)}
+.xlist{overflow:auto;padding:6px 18px 30px;flex:1}
+.xp{border-bottom:1px solid var(--line)}
+.xp summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;gap:10px;align-items:baseline;min-height:44px}
+.xp summary::-webkit-details-marker{display:none}
+.xp summary b{font-size:17px}
+.xp summary span{color:var(--mute);font-size:14px;flex:1}
+.xp summary i{font-style:normal;font-size:12px;font-weight:600;border:1.5px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap;color:var(--ink)}
+.xp ol{margin:0 0 14px;padding:0;list-style:none}
+.xp li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:4px 0;font-size:15px}
+.xp li small{color:var(--mute);font-variant-numeric:tabular-nums;min-width:5.2em}
+.xp .new{color:var(--mute);font-style:italic;margin:0 0 12px;font-size:14px}
+.xempty{color:var(--mute);padding:20px 0}
+.xmore{color:var(--mute);font-size:14px;padding:14px 0}
+.xscrim{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35)}
+.xback{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}
 </style>
 </head>
 <body>
@@ -259,6 +297,8 @@ body.reading .reader{display:block}
       <span class="where" id="where"></span>
       <button class="ctl hide" id="smaller" aria-label="Mindre text">A−</button>
       <button class="ctl hide" id="bigger" aria-label="Större text">A+</button>
+      <button class="ctl" id="xper" aria-label="Personer" aria-expanded="false">Personer</button>
+      <button class="ctl" id="xset" aria-label="Läsläge och textstorlek" aria-expanded="false">Aa</button>
     </div>
     <div class="prog" id="prog"></div>
   </div>
@@ -271,6 +311,28 @@ body.reading .reader{display:block}
     <p class="mode" id="mode"></p>
   </article>
 </div>
+
+<div class="xpop" id="xpop" hidden role="dialog" aria-label="Läsinställningar">
+  <h3>Läsläge</h3>
+  <div class="xseg" id="xseg">
+    <button data-t="light"><span class="sw" style="background:#fff"></span>Ljus</button>
+    <button data-t="sepia"><span class="sw" style="background:#f4ecd8"></span>Sepia</button>
+    <button data-t="dark"><span class="sw" style="background:#16161a"></span>Mörk</button>
+    <button data-t="auto"><span class="sw" style="background:linear-gradient(90deg,#fff 50%,#16161a 50%)"></span>Auto</button>
+  </div>
+  <h3>Textstorlek</h3>
+  <div class="xfs"><button id="xminus" aria-label="Mindre text">A−</button><span id="xfsv"></span><button id="xplus" aria-label="Större text">A+</button></div>
+</div>
+<div class="xscrim" id="xscrim" hidden></div>
+<aside class="xdrawer" id="xdrawer" aria-label="Personer" aria-hidden="true">
+  <div class="xdh">
+    <div class="r"><h2>Personer</h2><button class="xx" id="xclose" aria-label="Stäng">✕</button></div>
+    <p id="xnote"></p>
+    <input id="xq" type="search" placeholder="Sök namn" aria-label="Sök person">
+  </div>
+  <div class="xlist" id="xlist"></div>
+</aside>
+<div class="xback" id="xback" hidden role="status"></div>
 <div class="consent" id="consent" hidden role="dialog" aria-labelledby="cTitle">
   <h2 id="cTitle">Får vi se hur boken läses?</h2>
   <p>Författaren vill förstå var läsare stannar upp, vad som bär och vem boken når. Säger du ja sparas anonymt vilka avsnitt du öppnar och ungefär hur länge och hur långt du läser. Inga namn, ingen e-post. Du kan ändra dig längst ner på startsidan.</p>
@@ -445,6 +507,7 @@ function home(){
   const nu=nextUnread(),last=store.get('last',-1);
   $('resume').hidden=!(last>=0);
   if(last>=0)$('resume').textContent=nu>=0&&read.has(last)?'Fortsätt: '+S[nu].title:'Fortsätt: '+S[last].title;
+  setTimeout(()=>X.label(),0);
 }
 function head(s){
   const pl=s.part?`Del ${ROM[s.part]} · ${esc(B.parts[s.part-1].title)}`:'Skickat är inte överlämnat';
@@ -473,7 +536,7 @@ function open(i){
   setNav(o,k);
   const w=WAYS.find(x=>x.id===way);
   $('mode').textContent=k<0?'Det här avsnittet ingår inte i den läsväg du valt.':way==='alla'?'Du läser i bokens ordning.':`Du följer ”${w.t}”: ${k+1} av ${o.length}.`;
-  store.set('last',i);fbCard(i);window.scrollTo(0,0);T.open(i);prog();
+  store.set('last',i);fbCard(i);window.scrollTo(0,0);T.open(i);X.opened(i);prog();
 }
 function refsPage(){
   T.leave();T.start();T.push('refs');cur=-2;document.body.classList.add('reading');hidePop();$('fb').innerHTML='';$('navrow').hidden=false;
@@ -529,6 +592,83 @@ $('cNo').onclick=()=>setConsent('no');
 $('cToggle').onclick=()=>{$('consent').hidden=false;$('cYes').focus()};
 consentUI();
 setFs(fs);
+
+/* ---- läsläge, exakt position, personer ---- */
+const X={want:true,restoring:false,P:null,
+  CH:()=>S, lab:k=>S[k-1].title, UNIT:'avsnitt',
+  theme(t){const r=document.documentElement;delete r.dataset.sepia;
+    if(t==='auto'){delete r.dataset.theme}else if(t==='sepia'){r.dataset.theme='light';r.dataset.sepia=''}else r.dataset.theme=t;
+    store.set('theme',t==='auto'?null:t);
+    document.querySelectorAll('#xseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t?'true':'false'))},
+  curTheme(){return store.get('theme',null)||'auto'},
+  /* position: första stycket vars nederkant syns under menyraden */
+  top(){const bar=document.querySelector('.rbar');return (bar?bar.getBoundingClientRect().bottom:0)+8},
+  save(){if(cur<0||X.restoring)return;const kids=$('text').children,lim=X.top();let p=0;
+    for(let j=0;j<kids.length;j++){if(kids[j].getBoundingClientRect().bottom>lim){p=j;break}}
+    store.set('pos',{i:cur,p,n:kids.length,t:Date.now()})},
+  goPara(p){const el=$('text').children[p];if(!el)return;X.restoring=true;
+    const y=el.getBoundingClientRect().top+scrollY-X.top()+4;window.scrollTo(0,Math.max(0,y));
+    setTimeout(()=>{X.restoring=false},400)},
+  opened(i){
+    const pos=store.get('pos',null);
+    if(X.want&&pos&&pos.i===i&&pos.p>0){
+      requestAnimationFrame(()=>X.goPara(pos.p));
+      setTimeout(()=>{if(cur===i&&Math.abs(scrollY)>0)X.goPara(pos.p)},350);
+      const b=$('xback');b.textContent='Du är tillbaka där du slutade, stycke '+(pos.p+1)+' av '+pos.n+'.';b.hidden=false;
+      clearTimeout(X._bt);X._bt=setTimeout(()=>{b.hidden=true},3500);
+    }
+    X.want=false;
+    if($('xdrawer').classList.contains('open'))X.render();
+  },
+  label(){const pos=store.get('pos',null),r=$('resume');
+    if(!pos||pos.p<1||!X.CH()[pos.i]||read.has(pos.i))return;
+    r.hidden=false;r.textContent='Fortsätt där du slutade: '+X.lab(pos.i+1);},
+  /* personer */
+  async load(){if(X.P)return X.P;try{const d=await (await fetch('people.json')).json();X.P=Array.isArray(d)?d:d.people}catch(e){X.P=[]}return X.P},
+  async render(){
+    const P=await X.load(),q=$('xq').value.trim().toLowerCase();
+    const seen=k=>read.has(k-1),here=cur>=0?cur+1:null;
+    const txt=cur>=0?$('text').textContent:'';
+    const vis=[];
+    for(const p of P){
+      const facts=p.facts.filter(f=>seen(f.k)).sort((a,b)=>a.k-b.k);
+      const met=seen(p.first)||facts.length>0, meeting=here!=null&&p.first===here&&!met;
+      if(!met&&!meeting)continue;
+      if(q&&!p.name.toLowerCase().includes(q))continue;
+      const nm=p.name.split(' ')[0].replace(/[^A-Za-zÅÄÖåäöéÉ-]/g,'');
+      const inCh=!!(txt&&nm.length>1&&new RegExp('(^|[^A-Za-zÅÄÖåäö])'+nm+'(s)?([^A-Za-zÅÄÖåäö]|$)').test(txt));
+      vis.push({p,facts,meeting,inCh});
+    }
+    vis.sort((a,b)=>(b.inCh-a.inCh)||(a.p.first-b.p.first));
+    const nRead=read.size,total=X.CH().length;
+    $('xnote').textContent=nRead?`Bara det du redan har läst: ${nRead} av ${total} ${X.UNIT}. Mer fylls på när du läser klart.`:`Här samlas personerna när du har läst klart ditt första ${X.UNIT==='avsnitt'?'avsnitt':'kapitel'}.`;
+    const hidden=P.length-P.filter(p=>seen(p.first)||p.facts.some(f=>seen(f.k))).length;
+    $('xlist').innerHTML=vis.length?vis.map(({p,facts,meeting,inCh})=>`<details class="xp"${inCh&&cur>=0?' open':''}><summary><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${inCh&&cur>=0?'<i>I '+(X.UNIT==='avsnitt'?'avsnittet':'kapitlet')+'</i>':''}</summary>`+
+      (meeting&&!facts.length?`<p class="new">Dyker upp i det du läser nu. Mer här när du läst klart.</p>`:'')+
+      (facts.length?`<ol>${facts.map(f=>`<li><small>${esc(X.lab(f.k))}</small><span>${esc(f.t)}</span></li>`).join('')}</ol>`:'')+`</details>`).join('')
+      +(hidden>0&&!q?`<p class="xmore">Fler personer tillkommer längre fram.</p>`:'')
+      :`<p class="xempty">${q?'Ingen du har mött ännu heter så.':'Inga personer att visa ännu.'}</p>`;
+  },
+  openD(){$('xdrawer').classList.add('open');$('xdrawer').setAttribute('aria-hidden','false');$('xscrim').hidden=false;$('xper').setAttribute('aria-expanded','true');X.render();T.push('people',{ord:cur>=0?cur+1:null});setTimeout(()=>$('xclose').focus(),50)},
+  closeD(){$('xdrawer').classList.remove('open');$('xdrawer').setAttribute('aria-hidden','true');$('xscrim').hidden=true;$('xper').setAttribute('aria-expanded','false')},
+  pop(show){const p=$('xpop');p.hidden=show===undefined?!p.hidden:!show;$('xset').setAttribute('aria-expanded',p.hidden?'false':'true');$('xfsv').textContent=fs+' px'}
+};
+X.theme(X.curTheme());
+$('xset').onclick=e=>{e.stopPropagation();X.pop()};
+$('xpop').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('#xseg button');if(b){X.theme(b.dataset.t);T.push('theme',{data:{theme:b.dataset.t}})}});
+$('xminus').onclick=()=>{setFs(fs-1,true);$('xfsv').textContent=fs+' px'};
+$('xplus').onclick=()=>{setFs(fs+1,true);$('xfsv').textContent=fs+' px'};
+document.addEventListener('click',()=>{if(!$('xpop').hidden)X.pop(false)});
+$('xper').onclick=()=>X.openD();
+$('xclose').onclick=()=>{X.closeD();$('xper').focus()};
+$('xscrim').onclick=()=>X.closeD();
+$('xq').addEventListener('input',()=>X.render());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('xdrawer').classList.contains('open')){X.closeD();$('xper').focus()}if(!$('xpop').hidden)X.pop(false)}});
+{let st=null;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(X.save,400)},{passive:true})}
+addEventListener('pagehide',()=>X.save());
+{const orig=$('resume').onclick;$('resume').onclick=e=>{const pos=store.get('pos',null);
+  if(pos&&pos.p>0&&X.CH()[pos.i]&&!read.has(pos.i)){T.via='fortsätt';X.want=true;go(pos.i)}else{X.want=true;orig&&orig(e)}}}
+addEventListener('hashchange',()=>{if(cur<0)setTimeout(()=>X.label(),0)});
 fetch('book.json').then(r=>r.json()).then(d=>{B=d;S=d.sections;route()}).catch(()=>{$('ctip').textContent='Boken kunde inte laddas. Ladda om sidan.'});
 }
 </script>
